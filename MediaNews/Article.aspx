@@ -13,7 +13,7 @@
                 <h1><%: Article.Title %></h1>
                 <p class="article-lead"><%: Article.Summary %></p>
                 <img class="article-image" src="<%: ResolveUrl(Article.ImagePath) %>" alt="Minh họa bài viết" />
-                <p><%: Article.Body %></p>
+                <p class="article-body"><%: Article.Body %></p>
             </article>
             <section class="related-news" aria-labelledby="related-title">
                 <div class="section-heading"><h2 id="related-title">Tin liên quan</h2></div>

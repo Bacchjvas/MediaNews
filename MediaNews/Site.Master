@@ -44,6 +44,7 @@
                 <strong>MediaNews</strong>
                 <span>© <%: DateTime.Now.Year %> MediaNews · Trang tin mẫu</span>
                 <a runat="server" href="~/Default.aspx">Về trang chủ</a>
+                <a runat="server" href="~/Admin/Default.aspx">Quản trị</a>
             </div>
         </footer>
     </form>

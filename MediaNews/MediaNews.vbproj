@@ -397,4 +397,49 @@
       <DependentUpon>NewsList.ascx</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Admin\Admin.Master" />
+    <Content Include="Admin\admin.css" />
+    <Compile Include="NewsAdminRepository.vb" />
+    <Content Include="Admin\Default.aspx" />
+    <Compile Include="Admin\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Admin\Articles.aspx" />
+    <Compile Include="Admin\Articles.aspx.vb">
+      <DependentUpon>Articles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Articles.aspx.designer.vb">
+      <DependentUpon>Articles.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Admin\ArticleEdit.aspx" />
+    <Compile Include="Admin\ArticleEdit.aspx.vb">
+      <DependentUpon>ArticleEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ArticleEdit.aspx.designer.vb">
+      <DependentUpon>ArticleEdit.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Admin\ArticleDelete.aspx" />
+    <Compile Include="Admin\ArticleDelete.aspx.vb">
+      <DependentUpon>ArticleDelete.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ArticleDelete.aspx.designer.vb">
+      <DependentUpon>ArticleDelete.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Admin\Categories.aspx" />
+    <Compile Include="Admin\Categories.aspx.vb">
+      <DependentUpon>Categories.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Categories.aspx.designer.vb">
+      <DependentUpon>Categories.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>

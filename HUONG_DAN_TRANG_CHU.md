@@ -5,6 +5,7 @@
 - Giai đoạn 1 đã có trang chủ responsive, menu và dữ liệu mẫu.
 - Giai đoạn 2 đã tách trang chi tiết, chuyên mục và tìm kiếm. Các trang dùng chung dữ liệu trong `NewsRepository.vb`.
 - Giai đoạn 3 đã chuyển dữ liệu bài viết và danh mục sang SQL Server. Xem [hướng dẫn SQL Server](HUONG_DAN_SQL_SERVER.md).
+- Giai đoạn 4 đã có tổng quan, danh sách, thêm/sửa/xóa bài và thêm/sửa chuyên mục. Xem [hướng dẫn quản trị](HUONG_DAN_QUAN_TRI.md).
 - Quản trị, lưu dữ liệu lâu dài và tài khoản vẫn thuộc giai đoạn tiếp theo.
 
 ## Chạy bằng Visual Studio

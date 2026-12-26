@@ -6,6 +6,7 @@ Imports System.Linq
 
 Public Class NewsArticle
     Public Property Id As Integer
+    Public Property CategoryId As Integer
     Public Property Category As String
     Public Property CategoryKey As String
     Public Property Title As String
@@ -30,7 +31,7 @@ End Class
 ' Đọc bài viết từ SQL Server. Các trang dùng chung các hàm này.
 Public Module NewsRepository
     Private Const ArticleFields As String =
-        "a.Id, a.Title, a.Summary, a.Body, a.ImagePath, a.Published, " &
+        "a.Id, a.CategoryId, a.Title, a.Summary, a.Body, a.ImagePath, a.Published, " &
         "c.Name AS Category, c.CategoryKey " &
         "FROM dbo.Articles AS a INNER JOIN dbo.Categories AS c ON c.Id = a.CategoryId "
     Private Const ArticleSelect As String = "SELECT " & ArticleFields
@@ -111,6 +112,7 @@ Public Module NewsRepository
                     While reader.Read()
                         articles.Add(New NewsArticle With {
                             .Id = CInt(reader("Id")),
+                            .CategoryId = CInt(reader("CategoryId")),
                             .Category = CStr(reader("Category")),
                             .CategoryKey = CStr(reader("CategoryKey")),
                             .Title = CStr(reader("Title")),

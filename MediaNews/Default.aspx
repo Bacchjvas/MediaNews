@@ -5,6 +5,7 @@
     <main>
         <% If Featured IsNot Nothing Then %>
         <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-image" src="<%: ResolveUrl(Featured.ImagePath) %>" alt="" />
             <div class="hero-content">
                 <span class="eyebrow hero-label"><span class="live-dot"></span> TIÊU ĐIỂM</span>
                 <h1 id="hero-title"><%: Featured.Title %></h1>
