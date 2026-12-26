@@ -21,7 +21,10 @@
                     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span>Media<span class="brand-accent">News</span></span>
                 </a>
-                <span class="tagline">Góc nhìn mỗi ngày</span>
+                <div class="masthead-tools">
+                    <span class="tagline">Góc nhìn mỗi ngày</span>
+                    <a class="admin-entry" runat="server" href="~/Admin/Login.aspx">Quản trị</a>
+                </div>
             </div>
             <nav class="nav-bar" aria-label="Chuyên mục">
                 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="category-links">Chuyên mục ☰</button>
@@ -44,7 +47,6 @@
                 <strong>MediaNews</strong>
                 <span>© <%: DateTime.Now.Year %> MediaNews · Trang tin mẫu</span>
                 <a runat="server" href="~/Default.aspx">Về trang chủ</a>
-                <a runat="server" href="~/Admin/Default.aspx">Quản trị</a>
             </div>
         </footer>
     </form>

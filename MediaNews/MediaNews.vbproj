@@ -400,6 +400,7 @@
   <ItemGroup>
     <Content Include="Admin\Admin.Master" />
     <Content Include="Admin\admin.css" />
+    <Content Include="Admin\Login.aspx" />
     <Compile Include="NewsAdminRepository.vb" />
     <Content Include="Admin\Default.aspx" />
     <Compile Include="Admin\Default.aspx.vb">
