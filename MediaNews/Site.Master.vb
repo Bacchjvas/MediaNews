@@ -5,10 +5,10 @@
     End Sub
 
     Protected Function CurrentCategory(ByVal key As String) As String
-        If Request.QueryString("id") IsNot Nothing Then Return "false"
-        Dim current As String = If(Request.QueryString("category"), "")
-        If key = "" AndAlso Not String.IsNullOrEmpty(Request.QueryString("q")) Then Return "false"
-        Return If(String.Equals(current, key, StringComparison.OrdinalIgnoreCase), "page", "false")
+        Dim path As String = Request.AppRelativeCurrentExecutionFilePath
+        If key = "" Then Return If(String.Equals(path, "~/Default.aspx", StringComparison.OrdinalIgnoreCase), "page", "false")
+        If Not String.Equals(path, "~/Category.aspx", StringComparison.OrdinalIgnoreCase) Then Return "false"
+        Return If(String.Equals(Request.QueryString("key"), key, StringComparison.OrdinalIgnoreCase), "page", "false")
     End Function
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load

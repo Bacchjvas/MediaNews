@@ -362,4 +362,19 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <Content Include="Article.aspx" />
+    <Content Include="Category.aspx" />
+    <Content Include="Search.aspx" />
+    <Content Include="NewsList.ascx" />
+    <Compile Include="NewsRepository.vb" />
+    <Compile Include="Article.aspx.vb"><DependentUpon>Article.aspx</DependentUpon></Compile>
+    <Compile Include="Article.aspx.designer.vb"><DependentUpon>Article.aspx</DependentUpon></Compile>
+    <Compile Include="Category.aspx.vb"><DependentUpon>Category.aspx</DependentUpon></Compile>
+    <Compile Include="Category.aspx.designer.vb"><DependentUpon>Category.aspx</DependentUpon></Compile>
+    <Compile Include="Search.aspx.vb"><DependentUpon>Search.aspx</DependentUpon></Compile>
+    <Compile Include="Search.aspx.designer.vb"><DependentUpon>Search.aspx</DependentUpon></Compile>
+    <Compile Include="NewsList.ascx.vb"><DependentUpon>NewsList.ascx</DependentUpon></Compile>
+    <Compile Include="NewsList.ascx.designer.vb"><DependentUpon>NewsList.ascx</DependentUpon></Compile>
+  </ItemGroup>
 </Project>

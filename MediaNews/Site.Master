@@ -27,11 +27,11 @@
                 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="category-links">Chuyên mục ☰</button>
                 <div class="wrap nav-links" id="category-links">
                     <a href="<%: ResolveUrl("~/Default.aspx") %>" aria-current="<%: CurrentCategory("") %>">Trang chủ</a>
-                    <a href="<%: ResolveUrl("~/Default.aspx?category=Thoi-su") %>" aria-current="<%: CurrentCategory("Thoi-su") %>">Thời sự</a>
-                    <a href="<%: ResolveUrl("~/Default.aspx?category=Kinh-te") %>" aria-current="<%: CurrentCategory("Kinh-te") %>">Kinh tế</a>
-                    <a href="<%: ResolveUrl("~/Default.aspx?category=Cong-nghe") %>" aria-current="<%: CurrentCategory("Cong-nghe") %>">Công nghệ</a>
-                    <a href="<%: ResolveUrl("~/Default.aspx?category=Van-hoa") %>" aria-current="<%: CurrentCategory("Van-hoa") %>">Văn hóa</a>
-                    <a href="<%: ResolveUrl("~/Default.aspx?category=Doi-song") %>" aria-current="<%: CurrentCategory("Doi-song") %>">Đời sống</a>
+                    <a href="<%: ResolveUrl("~/Category.aspx?key=Thoi-su") %>" aria-current="<%: CurrentCategory("Thoi-su") %>">Thời sự</a>
+                    <a href="<%: ResolveUrl("~/Category.aspx?key=Kinh-te") %>" aria-current="<%: CurrentCategory("Kinh-te") %>">Kinh tế</a>
+                    <a href="<%: ResolveUrl("~/Category.aspx?key=Cong-nghe") %>" aria-current="<%: CurrentCategory("Cong-nghe") %>">Công nghệ</a>
+                    <a href="<%: ResolveUrl("~/Category.aspx?key=Van-hoa") %>" aria-current="<%: CurrentCategory("Van-hoa") %>">Văn hóa</a>
+                    <a href="<%: ResolveUrl("~/Category.aspx?key=Doi-song") %>" aria-current="<%: CurrentCategory("Doi-song") %>">Đời sống</a>
                 </div>
             </nav>
         </header>
