@@ -143,6 +143,12 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
+    <Content Include="Scripts\home.js" />
+    <Content Include="Content\Images\city.svg" />
+    <Content Include="Content\Images\tech.svg" />
+    <Content Include="Content\Images\economy.svg" />
+    <Content Include="Content\Images\art.svg" />
+    <Content Include="Content\Images\green.svg" />
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />

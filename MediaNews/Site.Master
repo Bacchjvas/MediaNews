@@ -1,69 +1,51 @@
-﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Site.master.vb" Inherits="MediaNews.SiteMaster" %>
-
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Site.Master.vb" Inherits="MediaNews.SiteMaster" %>
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="vi">
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - My ASP.NET Application</title>
-
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/bundles/modernizr") %>
-    </asp:PlaceHolder>
-
-    <webopt:bundlereference runat="server" path="~/Content/css" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MediaNews</title>
+    <link runat="server" href="~/Content/Site.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
     <form runat="server">
-        <asp:ScriptManager runat="server">
-            <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
-                <asp:ScriptReference Name="MsAjaxBundle" />
-                <asp:ScriptReference Name="jquery" />
-                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
-                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
-                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
-                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
-                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
-                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
-                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
-                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
-                <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
-            </Scripts>
-        </asp:ScriptManager>
-
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
-                    </ul>
+        <header class="site-header">
+            <div class="utility">
+                <div class="wrap utility-inner">
+                    <span>VIỆT NAM &nbsp; / &nbsp; BẢN TIN HẰNG NGÀY</span>
+                    <span><%: DateTime.Now.ToString("dddd, dd/MM/yyyy", New System.Globalization.CultureInfo("vi-VN")) %></span>
                 </div>
             </div>
-        </nav>
-        <div class="container body-content">
-            <asp:ContentPlaceHolder ID="MainContent" runat="server">
-            </asp:ContentPlaceHolder>
-            <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - My ASP.NET Application</p>
-            </footer>
+            <div class="wrap masthead">
+                <a class="brand" runat="server" href="~/Default.aspx" aria-label="MediaNews - Trang chủ">
+                    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>Media<span class="brand-accent">News</span></span>
+                </a>
+                <span class="tagline">Góc nhìn mỗi ngày</span>
+            </div>
+            <nav class="nav-bar" aria-label="Chuyên mục">
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="category-links">Chuyên mục ☰</button>
+                <div class="wrap nav-links" id="category-links">
+                    <a href="<%: ResolveUrl("~/Default.aspx") %>" aria-current="<%: CurrentCategory("") %>">Trang chủ</a>
+                    <a href="<%: ResolveUrl("~/Default.aspx?category=Thoi-su") %>" aria-current="<%: CurrentCategory("Thoi-su") %>">Thời sự</a>
+                    <a href="<%: ResolveUrl("~/Default.aspx?category=Kinh-te") %>" aria-current="<%: CurrentCategory("Kinh-te") %>">Kinh tế</a>
+                    <a href="<%: ResolveUrl("~/Default.aspx?category=Cong-nghe") %>" aria-current="<%: CurrentCategory("Cong-nghe") %>">Công nghệ</a>
+                    <a href="<%: ResolveUrl("~/Default.aspx?category=Van-hoa") %>" aria-current="<%: CurrentCategory("Van-hoa") %>">Văn hóa</a>
+                    <a href="<%: ResolveUrl("~/Default.aspx?category=Doi-song") %>" aria-current="<%: CurrentCategory("Doi-song") %>">Đời sống</a>
+                </div>
+            </nav>
+        </header>
+        <div class="wrap page-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </div>
+        <footer class="site-footer">
+            <div class="wrap footer-inner">
+                <strong>MediaNews</strong>
+                <span>© <%: DateTime.Now.Year %> MediaNews · Trang tin mẫu</span>
+                <a runat="server" href="~/Default.aspx">Về trang chủ</a>
+            </div>
+        </footer>
     </form>
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder>
+    <script src="<%: ResolveUrl("~/Scripts/home.js") %>"></script>
 </body>
 </html>

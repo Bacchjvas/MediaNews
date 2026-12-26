@@ -1,44 +1,53 @@
-﻿<%@ Page Title="Home Page" Language="VB" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.vb" Inherits="MediaNews._Default" %>
+﻿<%@ Page Title="Trang chủ" Language="VB" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.vb" Inherits="MediaNews._Default" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
-
     <main>
-        <section class="row" aria-labelledby="aspnetTitle">
-            <h1 id="aspnetTitle">ASP.NET</h1>
-            <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
-            <p><a href="http://www.asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-        </section>
-
-        <div class="row">
-            <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-                <h2 id="gettingStartedTitle">Getting started</h2>
-                <p>
-                    ASP.NET Web Forms lets you build dynamic websites using a familiar drag-and-drop, event-driven model.
-                A design surface and hundreds of controls and components let you rapidly build sophisticated, powerful UI-driven sites with data access.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301948">Learn more &raquo;</a>
-                </p>
+        <asp:Panel ID="HomePanel" runat="server">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-content">
+                    <span class="eyebrow hero-label"><span class="live-dot"></span> TIÊU ĐIỂM</span>
+                    <h1 id="hero-title"><%: Featured.Title %></h1>
+                    <p><%: Featured.Summary %></p>
+                    <a class="hero-link" href="Default.aspx?id=<%: Featured.Id %>">Đọc bài viết <span aria-hidden="true">→</span></a>
+                </div>
             </section>
-            <section class="col-md-4" aria-labelledby="librariesTitle">
-                <h2 id="librariesTitle">Get more libraries</h2>
-                <p>
-                    NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301949">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="hostingTitle">
-                <h2 id="hostingTitle">Web Hosting</h2>
-                <p>
-                    You can easily find a web hosting company that offers the right mix of features and price for your applications.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301950">Learn more &raquo;</a>
-                </p>
-            </section>
-        </div>
+            <div class="section-heading">
+                <div><span class="section-kicker">BẢN TIN</span><h2><%: SectionTitle %></h2></div>
+                <asp:Panel ID="SearchPanel" runat="server" CssClass="search-box" DefaultButton="SearchButton">
+                    <asp:TextBox ID="SearchText" runat="server" MaxLength="100" placeholder="Tìm bài viết..." aria-label="Tìm bài viết" />
+                    <asp:Button ID="SearchButton" runat="server" Text="Tìm" OnClick="SearchButton_Click" />
+                </asp:Panel>
+            </div>
+            <asp:Repeater ID="NewsRepeater" runat="server">
+                <HeaderTemplate><div class="news-grid"></HeaderTemplate>
+                <ItemTemplate>
+                    <article class="news-card">
+                        <a class="card-image" href="Default.aspx?id=<%#: Eval("Id") %>" tabindex="-1" aria-hidden="true">
+                            <img src="<%#: ResolveUrl(CStr(Eval("ImagePath"))) %>" alt="" />
+                        </a>
+                        <div class="card-body">
+                            <div class="card-meta"><span class="category"><%#: Eval("Category") %></span><span class="meta-divider"></span><time><%#: Eval("DateText") %></time></div>
+                            <h3><a href="Default.aspx?id=<%#: Eval("Id") %>"><%#: Eval("Title") %></a></h3>
+                            <p><%#: Eval("Summary") %></p>
+                        </div>
+                    </article>
+                </ItemTemplate>
+                <FooterTemplate></div></FooterTemplate>
+            </asp:Repeater>
+            <asp:Panel ID="EmptyPanel" runat="server" Visible="false" CssClass="empty-state">
+                Không tìm thấy bài viết phù hợp. <a href="Default.aspx">Xem tất cả tin</a>
+            </asp:Panel>
+        </asp:Panel>
+        <asp:Panel ID="ArticlePanel" runat="server" Visible="false" CssClass="article-view">
+            <a class="back-link" href="Default.aspx">← Trở về trang chủ</a>
+            <div class="card-meta"><span class="category"><%: SelectedArticle.Category %></span><span class="meta-divider"></span><time><%: SelectedArticle.DateText %></time></div>
+            <h1><%: SelectedArticle.Title %></h1>
+            <p class="article-lead"><%: SelectedArticle.Summary %></p>
+            <img class="article-image" src="<%: ResolveUrl(SelectedArticle.ImagePath) %>" alt="Minh họa bài viết" />
+            <p><%: SelectedArticle.Body %></p>
+        </asp:Panel>
+        <asp:Panel ID="MissingPanel" runat="server" Visible="false" CssClass="empty-state">
+            Không tìm thấy bài viết. <a href="Default.aspx">Trở về trang chủ</a>
+        </asp:Panel>
     </main>
-
 </asp:Content>
