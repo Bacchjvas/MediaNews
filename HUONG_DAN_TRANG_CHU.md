@@ -4,6 +4,7 @@
 
 - Giai đoạn 1 đã có trang chủ responsive, menu và dữ liệu mẫu.
 - Giai đoạn 2 đã tách trang chi tiết, chuyên mục và tìm kiếm. Các trang dùng chung dữ liệu trong `NewsRepository.vb`.
+- Giai đoạn 3 đã chuyển dữ liệu bài viết và danh mục sang SQL Server. Xem [hướng dẫn SQL Server](HUONG_DAN_SQL_SERVER.md).
 - Quản trị, lưu dữ liệu lâu dài và tài khoản vẫn thuộc giai đoạn tiếp theo.
 
 ## Chạy bằng Visual Studio
@@ -20,7 +21,7 @@
 
 - `Site.Master` chứa khung chung, logo và menu. `Site.Master.vb` đánh dấu chuyên mục đang mở và thêm tên MediaNews vào tiêu đề trang.
 - `Default.aspx` chứa giao diện trang chủ. `Default.aspx.vb` lấy bài mới nhất làm tiêu điểm và gửi từ khóa sang trang tìm kiếm.
-- `NewsRepository.vb` chứa lớp `NewsArticle` và danh sách bài mẫu. Ngày đăng là ngày cố định. `FindById` tìm theo mã, `ByCategory` lọc theo chuyên mục, `Search` tìm theo tiêu đề, tóm tắt và chuyên mục. Tìm kiếm hỗ trợ nhập không dấu.
+- `NewsRepository.vb` chứa các lớp dữ liệu và hàm đọc SQL Server. `FindById` tìm theo mã, `ByCategory` lọc theo chuyên mục, `Search` tìm theo tiêu đề, tóm tắt và chuyên mục. Tìm kiếm hỗ trợ nhập không dấu.
 - `NewsList.ascx` và các file `.vb` đi kèm tạo thẻ tin dùng chung. Mã VB gọi `BindArticles` để đưa danh sách vào Repeater.
 - `Article.aspx` và `Article.aspx.vb` đọc tham số `id`, tìm bài và hiển thị nội dung. Tin liên quan ưu tiên cùng chuyên mục, sau đó lấy thêm bài mới nếu cần.
 - `Category.aspx` và `Category.aspx.vb` đọc tham số `key` để lọc bài. Ví dụ `Category.aspx?key=Cong-nghe`.

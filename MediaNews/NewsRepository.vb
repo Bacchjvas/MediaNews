@@ -1,6 +1,8 @@
-﻿Imports System.Globalization
+﻿Imports System.Configuration
+Imports System.Data
+Imports System.Data.SqlClient
+Imports System.Globalization
 Imports System.Linq
-Imports System.Text
 
 Public Class NewsArticle
     Public Property Id As Integer
@@ -19,42 +21,108 @@ Public Class NewsArticle
     End Property
 End Class
 
-' Nguồn dữ liệu mẫu dùng chung cho mọi trang.
+Public Class NewsCategory
+    Public Property Id As Integer
+    Public Property Name As String
+    Public Property CategoryKey As String
+End Class
+
+' Đọc bài viết từ SQL Server. Các trang dùng chung các hàm này.
 Public Module NewsRepository
+    Private Const ArticleFields As String =
+        "a.Id, a.Title, a.Summary, a.Body, a.ImagePath, a.Published, " &
+        "c.Name AS Category, c.CategoryKey " &
+        "FROM dbo.Articles AS a INNER JOIN dbo.Categories AS c ON c.Id = a.CategoryId "
+    Private Const ArticleSelect As String = "SELECT " & ArticleFields
+    Private Const NewestFirst As String = " ORDER BY a.Published DESC, a.Id DESC"
+
     Public Function GetAll() As List(Of NewsArticle)
-        Return New List(Of NewsArticle) From {
-            New NewsArticle With {.Id = 1, .Category = "Thời sự", .CategoryKey = "Thoi-su", .Title = "Đô thị xanh và hành trình đổi mới không gian sống", .Summary = "Những ý tưởng quy hoạch mới đang mở ra hướng phát triển bền vững cho các thành phố Việt Nam.", .Body = "Không gian xanh, giao thông công cộng và các khu dân cư kết nối là những yếu tố được quan tâm trong hành trình đổi mới đô thị. Việc lắng nghe người dân giúp các ý tưởng quy hoạch gần hơn với nhu cầu thực tế.", .ImagePath = "~/Content/Images/city.svg", .Published = New DateTime(2026, 12, 26)},
-            New NewsArticle With {.Id = 2, .Category = "Công nghệ", .CategoryKey = "Cong-nghe", .Title = "Công nghệ số thay đổi cách chúng ta làm việc", .Summary = "Các công cụ cộng tác đang giúp đội ngũ kết nối linh hoạt và hiệu quả hơn.", .Body = "Từ tài liệu dùng chung đến các cuộc họp trực tuyến, công cụ số tạo điều kiện cho nhóm làm việc ở nhiều địa điểm. Quy trình rõ ràng giúp mọi người sử dụng các công cụ này hiệu quả hơn.", .ImagePath = "~/Content/Images/tech.svg", .Published = New DateTime(2026, 12, 25)},
-            New NewsArticle With {.Id = 3, .Category = "Kinh tế", .CategoryKey = "Kinh-te", .Title = "Doanh nghiệp trẻ tìm cơ hội từ thị trường nội địa", .Summary = "Sự thấu hiểu người tiêu dùng trở thành lợi thế của nhiều thương hiệu mới.", .Body = "Nhiều nhóm khởi nghiệp tập trung vào sản phẩm đáp ứng nhu cầu hằng ngày. Việc thử nghiệm quy mô nhỏ và thu thập phản hồi giúp họ điều chỉnh sản phẩm trước khi mở rộng.", .ImagePath = "~/Content/Images/economy.svg", .Published = New DateTime(2026, 12, 24)},
-            New NewsArticle With {.Id = 4, .Category = "Văn hóa", .CategoryKey = "Van-hoa", .Title = "Không gian sáng tạo đưa nghệ thuật đến gần cộng đồng", .Summary = "Những địa điểm giao lưu mới mang đến nhiều trải nghiệm văn hóa cho người trẻ.", .Body = "Các buổi triển lãm và workshop tạo cơ hội để nghệ sĩ gặp gỡ công chúng. Những hoạt động nhỏ cũng góp phần nuôi dưỡng thói quen thưởng thức nghệ thuật trong cộng đồng.", .ImagePath = "~/Content/Images/art.svg", .Published = New DateTime(2026, 12, 23)},
-            New NewsArticle With {.Id = 5, .Category = "Đời sống", .CategoryKey = "Doi-song", .Title = "Một ngày chậm rãi giữa những khoảng xanh", .Summary = "Công viên và vườn cộng đồng mang lại những phút nghỉ ngơi giữa nhịp sống đô thị.", .Body = "Một buổi đi bộ trong công viên là cách đơn giản để dành thời gian ngoài trời. Các vườn cộng đồng còn là nơi hàng xóm cùng chăm cây và chia sẻ kinh nghiệm.", .ImagePath = "~/Content/Images/green.svg", .Published = New DateTime(2026, 12, 22)},
-            New NewsArticle With {.Id = 6, .Category = "Thời sự", .CategoryKey = "Thoi-su", .Title = "Giao thông công cộng hướng đến trải nghiệm thuận tiện", .Summary = "Kết nối các tuyến và cải thiện điểm dừng là những ưu tiên đáng chú ý.", .Body = "Thông tin tuyến rõ ràng và điểm dừng dễ tiếp cận giúp hành khách lập kế hoạch di chuyển. Kết nối giữa các phương thức vận tải cũng góp phần tạo hành trình liền mạch.", .ImagePath = "~/Content/Images/city.svg", .Published = New DateTime(2026, 12, 21)}
-        }
+        Return ReadArticles(ArticleSelect & NewestFirst)
+    End Function
+
+    Public Function GetCategories() As List(Of NewsCategory)
+        Dim categories As New List(Of NewsCategory)()
+        Using connection As New SqlConnection(ConfigurationManager.ConnectionStrings("MediaNewsDb").ConnectionString)
+            Using command As New SqlCommand("SELECT Id, Name, CategoryKey FROM dbo.Categories ORDER BY Id", connection)
+                connection.Open()
+                Using reader As SqlDataReader = command.ExecuteReader()
+                    While reader.Read()
+                        categories.Add(New NewsCategory With {
+                            .Id = CInt(reader("Id")),
+                            .Name = CStr(reader("Name")),
+                            .CategoryKey = CStr(reader("CategoryKey"))
+                        })
+                    End While
+                End Using
+            End Using
+        End Using
+        Return categories
     End Function
 
     Public Function FindById(ByVal id As Integer) As NewsArticle
-        Return GetAll().FirstOrDefault(Function(a) a.Id = id)
+        Return ReadArticles(ArticleSelect & "WHERE a.Id = @id", "@id", id, SqlDbType.Int).FirstOrDefault()
     End Function
 
     Public Function ByCategory(ByVal key As String) As List(Of NewsArticle)
-        Return GetAll().Where(Function(a) String.Equals(a.CategoryKey, key, StringComparison.OrdinalIgnoreCase)).ToList()
+        Return ReadArticles(ArticleSelect & "WHERE c.CategoryKey = @key" & NewestFirst,
+                            "@key", key, SqlDbType.VarChar, 60)
+    End Function
+
+    Public Function RelatedTo(ByVal id As Integer) As List(Of NewsArticle)
+        Dim sql As String = "SELECT TOP (3) " & ArticleFields &
+            "WHERE a.Id <> @id ORDER BY CASE WHEN a.CategoryId = " &
+            "(SELECT CategoryId FROM dbo.Articles WHERE Id = @id) THEN 0 ELSE 1 END, " &
+            "a.Published DESC, a.Id DESC"
+        Return ReadArticles(sql, "@id", id, SqlDbType.Int)
     End Function
 
     Public Function Search(ByVal keyword As String) As List(Of NewsArticle)
-        Dim term As String = NormalizeText(keyword)
+        Dim term As String = If(keyword, "").Trim().Replace("đ", "d").Replace("Đ", "D")
         If term.Length = 0 Then Return New List(Of NewsArticle)()
-        Return GetAll().Where(Function(a) NormalizeText(a.Title & " " & a.Summary & " " & a.Category).Contains(term)).ToList()
+        If term.Length > 100 Then term = term.Substring(0, 100)
+        ' So sánh không phân biệt dấu. CHARINDEX tìm chuỗi theo nghĩa đen.
+        Dim sql As String = ArticleSelect &
+            "WHERE CHARINDEX(@keyword, REPLACE(" &
+            "CONCAT(a.Title, N' ', a.Summary, N' ', c.Name) COLLATE Latin1_General_100_CI_AI, " &
+            "N'đ', N'd') COLLATE Latin1_General_100_CI_AI) > 0" & NewestFirst
+        Return ReadArticles(sql, "@keyword", term, SqlDbType.NVarChar, 100)
     End Function
 
-    Private Function NormalizeText(ByVal value As String) As String
-        Dim decomposed As String = If(value, "").Trim().ToLowerInvariant().Normalize(NormalizationForm.FormD)
-        Dim result As New StringBuilder()
-        For Each ch As Char In decomposed
-            If CharUnicodeInfo.GetUnicodeCategory(ch) <> UnicodeCategory.NonSpacingMark Then
-                result.Append(If(ch = "đ"c, "d"c, ch))
-            End If
-        Next
-        Return result.ToString().Normalize(NormalizationForm.FormC)
+    Private Function ReadArticles(ByVal sql As String,
+                                  Optional ByVal parameterName As String = Nothing,
+                                  Optional ByVal value As Object = Nothing,
+                                  Optional ByVal parameterType As SqlDbType = SqlDbType.NVarChar,
+                                  Optional ByVal size As Integer = 0) As List(Of NewsArticle)
+        Dim articles As New List(Of NewsArticle)()
+        Dim connectionString As String = ConfigurationManager.ConnectionStrings("MediaNewsDb").ConnectionString
+        Using connection As New SqlConnection(connectionString)
+            Using command As New SqlCommand(sql, connection)
+                If parameterName IsNot Nothing Then
+                    Dim parameter As SqlParameter
+                    If size > 0 Then
+                        parameter = command.Parameters.Add(parameterName, parameterType, size)
+                    Else
+                        parameter = command.Parameters.Add(parameterName, parameterType)
+                    End If
+                    parameter.Value = value
+                End If
+                connection.Open()
+                Using reader As SqlDataReader = command.ExecuteReader()
+                    While reader.Read()
+                        articles.Add(New NewsArticle With {
+                            .Id = CInt(reader("Id")),
+                            .Category = CStr(reader("Category")),
+                            .CategoryKey = CStr(reader("CategoryKey")),
+                            .Title = CStr(reader("Title")),
+                            .Summary = CStr(reader("Summary")),
+                            .Body = CStr(reader("Body")),
+                            .ImagePath = CStr(reader("ImagePath")),
+                            .Published = CDate(reader("Published"))
+                        })
+                    End While
+                End Using
+            End Using
+        End Using
+        Return articles
     End Function
 End Module
-

@@ -3,6 +3,7 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
     <main>
+        <% If Featured IsNot Nothing Then %>
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-content">
                 <span class="eyebrow hero-label"><span class="live-dot"></span> TIÊU ĐIỂM</span>
@@ -11,6 +12,7 @@
                 <a class="hero-link" href="Article.aspx?id=<%: Featured.Id %>">Đọc bài viết <span aria-hidden="true">→</span></a>
             </div>
         </section>
+        <% End If %>
         <div class="section-heading">
             <div><span class="section-kicker">BẢN TIN</span><h2>Tin mới nhất</h2></div>
             <asp:Panel ID="SearchPanel" runat="server" CssClass="search-box" DefaultButton="SearchButton">

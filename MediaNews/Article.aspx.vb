@@ -17,9 +17,7 @@ Public Class _Article
         End If
         Title = Article.Title
         MetaDescription = Article.Summary
-        Dim others = NewsRepository.GetAll().Where(Function(a) a.Id <> Article.Id)
-        Dim related = others.OrderByDescending(Function(a) a.CategoryKey = Article.CategoryKey).
-            ThenByDescending(Function(a) a.Published).Take(3)
+        Dim related = NewsRepository.RelatedTo(Article.Id)
         RelatedNews.BindArticles(related, "Chưa có tin liên quan.")
     End Sub
 End Class

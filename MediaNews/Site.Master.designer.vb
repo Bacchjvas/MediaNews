@@ -12,6 +12,7 @@ Option Explicit On
 
 
 Partial Public Class SiteMaster
+    Protected WithEvents CategoriesRepeater As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
     '''MainContent control.

@@ -368,13 +368,33 @@
     <Content Include="Search.aspx" />
     <Content Include="NewsList.ascx" />
     <Compile Include="NewsRepository.vb" />
-    <Compile Include="Article.aspx.vb"><DependentUpon>Article.aspx</DependentUpon></Compile>
-    <Compile Include="Article.aspx.designer.vb"><DependentUpon>Article.aspx</DependentUpon></Compile>
-    <Compile Include="Category.aspx.vb"><DependentUpon>Category.aspx</DependentUpon></Compile>
-    <Compile Include="Category.aspx.designer.vb"><DependentUpon>Category.aspx</DependentUpon></Compile>
-    <Compile Include="Search.aspx.vb"><DependentUpon>Search.aspx</DependentUpon></Compile>
-    <Compile Include="Search.aspx.designer.vb"><DependentUpon>Search.aspx</DependentUpon></Compile>
-    <Compile Include="NewsList.ascx.vb"><DependentUpon>NewsList.ascx</DependentUpon></Compile>
-    <Compile Include="NewsList.ascx.designer.vb"><DependentUpon>NewsList.ascx</DependentUpon></Compile>
+    <Compile Include="Article.aspx.vb">
+      <DependentUpon>Article.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Article.aspx.designer.vb">
+      <DependentUpon>Article.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Category.aspx.vb">
+      <DependentUpon>Category.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Category.aspx.designer.vb">
+      <DependentUpon>Category.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Search.aspx.vb">
+      <DependentUpon>Search.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Search.aspx.designer.vb">
+      <DependentUpon>Search.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NewsList.ascx.vb">
+      <DependentUpon>NewsList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NewsList.ascx.designer.vb">
+      <DependentUpon>NewsList.ascx</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

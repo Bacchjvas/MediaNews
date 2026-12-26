@@ -12,6 +12,7 @@
     End Function
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
-
+        CategoriesRepeater.DataSource = NewsRepository.GetCategories()
+        CategoriesRepeater.DataBind()
     End Sub
 End Class

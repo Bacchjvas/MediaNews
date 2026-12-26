@@ -8,7 +8,7 @@ Public Class _Default
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
         MetaDescription = "MediaNews cung cấp tin mới và góc nhìn về thời sự, kinh tế, công nghệ, văn hóa và đời sống."
         Dim articles = NewsRepository.GetAll().OrderByDescending(Function(a) a.Published).ToList()
-        Featured = articles.First()
+        Featured = articles.FirstOrDefault()
 
         ' Giữ các đường dẫn cũ đã được lưu trước đây.
         Dim id As String = Request.QueryString("id")
